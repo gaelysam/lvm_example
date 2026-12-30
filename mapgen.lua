@@ -112,7 +112,13 @@ core.register_on_generated(function(vm, minp, maxp, seed)
 	end
 	end
 
-	if use_biomegen then
+	if core.generate_biomes then
+		vm:set_data(data)
+		core.generate_biomes(vm, minp, maxp)
+		core.generate_ores(vm, minp, maxp, true)
+		core.generate_decorations(vm, minp, maxp, true)
+		core.generate_biome_dust(vm, minp, maxp)
+	elseif use_biomegen then
 		-- Generate biomes, decorations, ores and dust using biomegen.
 		-- It will also call :set_data() for us.
 		biomegen.generate_all(data, area, vm, minp, maxp, seed)
